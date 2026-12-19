@@ -1,0 +1,13 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{modeltex-bmm}
+\begin{document}
+\begin{bmmdiagram}
+  \BMMVision[at={(0,0)}]{vis}{Be the city's favorite pizza place}
+  \BMMMission[at={(-5.2,-3)}]{mis}{Serve fresh pizza daily}
+  \BMMGoal[at={(5.2,-3)}]{goal}{Customers love us}
+  \BMMObjective[at={(5.2,-6)}]{obj}{4.5 stars by 2027}
+  \BMMMakesOperative[label pos=sw]{mis}{vis}
+  \BMMAmplifies[label pos=se]{goal}{vis}
+  \BMMQuantifies{obj}{goal}
+\end{bmmdiagram}
+\end{document}

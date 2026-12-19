@@ -1,0 +1,16 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{modeltex-bmm}
+\begin{document}
+\begin{bmmdiagram}
+  \BMMInfluencer[at={(0,0)}]{inf}{New competitor opens}
+  \BMMAssessment[at={(5.6,0)}]{ass}{Threat to delivery share}
+  \BMMStrategy[at={(11.4,0)}]{str}{Faster delivery}
+  \BMMTactic[at={(11.4,-3)}]{tac}{Scooter fleet}
+  \BMMPolicy[at={(5.6,-3)}]{pol}{Deliver in 30 minutes}
+  \BMMRule[at={(5.6,-6)}]{rul}{Free pizza after 45 minutes}
+  \BMMImpacts{inf}{ass}  \BMMJudges{ass}{str}
+  \BMMImplements{tac}{str}
+  \BMMGoverns{pol}{str}
+  \BMMDerives{rul}{pol}
+\end{bmmdiagram}
+\end{document}

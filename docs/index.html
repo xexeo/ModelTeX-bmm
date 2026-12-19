@@ -1,15 +1,67 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ModelTeX-bmm — Business Motivation Model</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
-<header class="site-header"><div class="wrap nav"><a class="nav-brand" href="./"><img src="favicon.svg" alt=""><span>ModelTeX<span class="suffix">-bmm</span></span></a><nav class="nav-links"><a href="#overview">Overview</a><a href="#install">Installation</a><a href="#scope">Scope</a><a href="https://github.com/xexeo/ModelTeX-bmm">GitHub ↗</a><a href="./">EN</a><a href="pt/">PT-BR</a></nav></div></header>
-<main><section class="hero"><div class="wrap"><img class="hero-logo" src="logo.svg" alt="ModelTeX-bmm"><h1>Business Motivation Model</h1><p class="lead">Business ends, means, influencers, assessments and labelled relationships.</p><p>v0.1.0 · LaTeX / TikZ · LPPL 1.3c</p><div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-bmm">Source ↗</a><a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX ↗</a></div></div></section>
-<section class="alt" id="overview"><div class="wrap"><h2>Overview</h2><p>Business ends, means, influencers, assessments and labelled relationships.</p><pre><code>\begin{bmmdiagram}
-  \BMMVision[at={(0,0)}]{vision}{Accessible education}
-  \BMMGoal[below=12mm of vision]{goal}{Improve retention}
-  \BMMObjective[below=12mm of goal]{objective}{Reduce dropout}
-  \BMMStrategy[right=18mm of goal]{strategy}{Socratic mentoring}
-  \BMMRelation[label pos=e]{goal}{vision}{supports}
-  \BMMRelation[label pos=e]{objective}{goal}{quantifies}
-  \BMMRelation{strategy}{goal}{supports}
-\end{bmmdiagram}</code></pre></div></section>
-<section id="install"><div class="wrap"><h2>Installation</h2><p><a href="https://github.com/xexeo/ModelTeX-base">base-magic</a></p><pre><code>pdflatex modeltex-bmm.ins
+<div class="mtx-bar" id="modeltex-bar"><div class="wrap mtx-inner"><a class="mtx-brand" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a><span class="mtx-tag">Diagrams for LaTeX &amp; TikZ</span><span class="mtx-links" aria-label="All packages"><a href="https://xexeo.github.io/ModelTeX-bpmn/">BPMN</a><a href="https://xexeo.github.io/ModelTeX-uml/">UML</a><a href="https://xexeo.github.io/ModelTeX-er/">ER</a><a href="https://xexeo.github.io/ModelTeX-dfd/">DFD</a><a href="https://xexeo.github.io/ModelTeX-idef/">IDEF</a><a href="https://xexeo.github.io/ModelTeX-pertcpm/">PERT/CPM</a><a href="https://xexeo.github.io/ModelTeX-aris/">ARIS</a><a href="https://xexeo.github.io/ModelTeX-organogram/">Organogram</a><a href="https://xexeo.github.io/ModelTeX-archimate/">ArchiMate</a></span></div></div>
+  <header class="site-header"><div class="wrap nav"><a class="nav-brand" href="./"><img src="favicon.svg" alt=""><span>ModelTeX<span class="suffix">-bmm</span></span></a><nav class="nav-links"><a href="#examples">Examples</a><a href="#convention">Convention</a><a href="#commands">Commands</a><a href="#install">Installation</a><a href="#scope">Scope</a><a href="https://github.com/xexeo/ModelTeX-bmm">GitHub ↗</a><a href="./">EN</a><a href="pt/">PT-BR</a></nav></div></header>
+<main><section class="hero"><div class="wrap"><img class="hero-logo" src="logo.svg" alt="ModelTeX-bmm"><h1>Business Motivation Model</h1><p class="lead">Business ends, means, influencers, assessments and labelled relationships.</p><p>v0.2.0 · LaTeX / TikZ · pdfLaTeX and LuaLaTeX · LPPL 1.3c</p><div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-bmm">Source ↗</a><a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX">ModelTeX hub ↗</a></div></div></section>
+<section class="alt" id="examples"><div class="wrap"><h2>Examples</h2>
+<h3>Ends and their relations</h3><p>Vision, mission, goal and objective, linked by named relations from the metamodel.</p><pre><code>\begin{bmmdiagram}
+  \BMMVision[at={(0,0)}]{vis}{Be the city's favorite pizza place}
+  \BMMMission[at={(-5.2,-3)}]{mis}{Serve fresh pizza daily}
+  \BMMGoal[at={(5.2,-3)}]{goal}{Customers love us}
+  \BMMObjective[at={(5.2,-6)}]{obj}{4.5 stars by 2027}
+  \BMMMakesOperative[label pos=sw]{mis}{vis}
+  \BMMAmplifies[label pos=se]{goal}{vis}
+  \BMMQuantifies{obj}{goal}
+\end{bmmdiagram}</code></pre>
+<div class="fig"><img src="ex-ends.png" alt="Ends and their relations"></div>
+
+<h3>Means, directives, influencer and assessment</h3><p>Strategy and tactic, policy and rule, plus an influencer judged by an assessment.</p><pre><code>\begin{bmmdiagram}
+  \BMMInfluencer[at={(0,0)}]{inf}{New competitor opens}
+  \BMMAssessment[at={(5.6,0)}]{ass}{Threat to delivery share}
+  \BMMStrategy[at={(11.4,0)}]{str}{Faster delivery}
+  \BMMTactic[at={(11.4,-3)}]{tac}{Scooter fleet}
+  \BMMPolicy[at={(5.6,-3)}]{pol}{Deliver in 30 minutes}
+  \BMMRule[at={(5.6,-6)}]{rul}{Free pizza after 45 minutes}
+  \BMMImpacts{inf}{ass}  \BMMJudges{ass}{str}
+  \BMMImplements{tac}{str}
+  \BMMGoverns{pol}{str}
+  \BMMDerives{rul}{pol}
+\end{bmmdiagram}</code></pre>
+<div class="fig"><img src="ex-means.png" alt="Means, directives, influencer and assessment"></div>
+
+<h3>SWOT</h3><p>A SWOT table from four strings.</p><pre><code>\BMMSwot{Fresh ingredients\\Loyal customers}{Few outlets\\Slow delivery}{Online ordering\\Corporate lunches}{New competitor\\Rising rents}</code></pre>
+<div class="fig"><img src="ex-swot.png" alt="SWOT table"></div>
+</div></section>
+<section id="convention"><div class="wrap"><h2>Visual convention</h2><p>The OMG BMM 1.1 specification defines a UML metamodel and does not mandate a graphical notation. The package fixes one convention, by category. Each element shows a stereotype such as «Goal» above its name.</p>
+<table><thead><tr><th>Category</th><th>Commands</th><th>Shape and colour</th></tr></thead><tbody>
+<tr><td>End</td><td><code>\BMMVision</code>, <code>\BMMGoal</code>, <code>\BMMObjective</code></td><td>Blue rounded rectangle</td></tr>
+<tr><td>Means (action)</td><td><code>\BMMMission</code>, <code>\BMMStrategy</code>, <code>\BMMTactic</code></td><td>Orange rectangle</td></tr>
+<tr><td>Directive</td><td><code>\BMMPolicy</code>, <code>\BMMRule</code></td><td>Green rectangle</td></tr>
+<tr><td>Influencer</td><td><code>\BMMInfluencer</code></td><td>Grey ellipse</td></tr>
+<tr><td>Assessment</td><td><code>\BMMAssessment</code></td><td>Yellow diamond</td></tr>
+</tbody></table></div></section>
+<section class="alt" id="commands"><div class="wrap"><h2>Commands</h2>
+<table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>\BMMVision</code>, <code>\BMMGoal</code>, <code>\BMMObjective</code></td><td>Ends</td></tr>
+<tr><td><code>\BMMMission</code>, <code>\BMMStrategy</code>, <code>\BMMTactic</code></td><td>Means (actions)</td></tr>
+<tr><td><code>\BMMPolicy</code>, <code>\BMMRule</code></td><td>Directives</td></tr>
+<tr><td><code>\BMMInfluencer</code></td><td>Influencer</td></tr>
+<tr><td><code>\BMMAssessment</code></td><td>Assessment</td></tr>
+<tr><td><code>\BMMMakesOperative{from}{to}</code></td><td>Mission makes operative Vision</td></tr>
+<tr><td><code>\BMMAmplifies{from}{to}</code></td><td>Goal amplifies Vision</td></tr>
+<tr><td><code>\BMMQuantifies{from}{to}</code></td><td>Objective quantifies Goal</td></tr>
+<tr><td><code>\BMMChannels{from}{to}</code></td><td>Strategy channels efforts towards Goal</td></tr>
+<tr><td><code>\BMMImplements{from}{to}</code></td><td>Tactic implements Strategy</td></tr>
+<tr><td><code>\BMMComponentOf{from}{to}</code></td><td>Component of</td></tr>
+<tr><td><code>\BMMGoverns{from}{to}</code></td><td>Policy governs course of action</td></tr>
+<tr><td><code>\BMMDerives{from}{to}</code></td><td>Rule derived from Policy</td></tr>
+<tr><td><code>\BMMImpacts{from}{to}</code></td><td>Influencer has impact in Assessment</td></tr>
+<tr><td><code>\BMMJudges{from}{to}</code></td><td>Assessment identifies impact on</td></tr>
+<tr><td><code>\BMMRelation{from}{to}{label}</code></td><td>Generic labelled relation</td></tr>
+<tr><td><code>\BMMGroup{id}{(a)(b)}{title}</code></td><td>Dashed frame around elements</td></tr>
+<tr><td><code>\BMMSwot{S}{W}{O}{T}</code></td><td>SWOT table</td></tr>
+</tbody></table>
+<p>Two languages are available: the concise commands above, and the TikZ styles <code>bmm end</code>, <code>bmm means</code>, <code>bmm directive</code>, <code>bmm influencer</code>, <code>bmm assessment</code>, <code>bmm relationship</code> and <code>bmm generalization</code>.</p></div></section>
+<section id="install"><div class="wrap"><h2>Installation</h2><p>Install <a href="https://github.com/xexeo/ModelTeX-base">modeltex-base</a> first.</p><pre><code>pdflatex modeltex-bmm.ins
 pdflatex modeltex-bmm.dtx
-pdflatex examples/demo.tex</code></pre><p><a href="manual.pdf">PDF manual</a> · <a href="demo.pdf">Example PDF</a></p></div></section><section class="alt" id="scope"><div class="wrap"><h2>Scope</h2><p>The diagram syntax is a ModelTeX convention for the BMM metamodel, not an OMG-mandated graphical notation. Semantic multiplicities, relation validation and XMI import remain planned.</p><p><a href="https://www.omg.org/spec/BMM/1.3">BMM 1.3 ↗</a></p></div></section></main><footer><div class="wrap">Geraldo Xexéo · COPPE/UFRJ · ModelTeX</div></footer></body></html>
+pdflatex examples/demo.tex</code></pre><p>The manual also compiles with <code>lualatex modeltex-bmm.dtx</code>.</p><p><a href="manual.pdf">PDF manual</a> · <a href="demo.pdf">Example PDF</a></p></div></section>
+<section class="alt" id="scope"><div class="wrap"><h2>Scope</h2><p>The diagram syntax is a ModelTeX convention for the BMM metamodel, not an OMG-mandated graphical notation. Semantic multiplicities, relation validation and XMI import remain planned.</p><p><a href="https://www.omg.org/spec/BMM/1.1">OMG BMM 1.1 ↗</a> · <a href="https://github.com/xexeo/ModelTeX">ModelTeX hub ↗</a></p></div></section></main><footer><div class="wrap">Geraldo Xexéo · COPPE/UFRJ · ModelTeX</div></footer></body></html>
