@@ -16,8 +16,13 @@
 \usepackage{modeltex-bmm}
 \usepackage{hyperref}
 \EnableCrossrefs
-\CodelineIndex
+\PageIndex
 \RecordChanges
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
+  {fontsize=\small,breaklines,breakanywhere,numbers=left,firstnumber=last,xleftmargin=2em}
+\DefineVerbatimEnvironment{modeltexmanualexample}{Verbatim}
+  {fontsize=\footnotesize,breaklines,breakanywhere,gobble=2}
 \begin{document}
   \DocInput{modeltex-bmm.dtx}
   \PrintChanges
@@ -60,7 +65,7 @@
 % A diagram is a \texttt{bmmdiagram} environment; elements are \cs{BMM}\meta{Element}\oarg{keys}\marg{id}\marg{text} with the keys \texttt{at=}, \texttt{color=} and any TikZ key.
 % \DescribeMacro{bmmdiagram}\DescribeMacro{\BMMVision}\DescribeMacro{\BMMGoal}\DescribeMacro{\BMMObjective}\DescribeMacro{\BMMMission}\DescribeMacro{\BMMStrategy}
 % \DescribeMacro{\BMMTactic}\DescribeMacro{\BMMPolicy}\DescribeMacro{\BMMRule}\DescribeMacro{\BMMInfluencer}\DescribeMacro{\BMMAssessment}
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % \begin{bmmdiagram}
 %   \BMMVision[at={(0,0)}]{vis}{Be the best pizza place}
 %   \BMMMission[at={(-5,-2.4)}]{mis}{Serve fresh pizza}
@@ -68,7 +73,7 @@
 %   \BMMMakesOperative{mis}{vis}
 %   \BMMAmplifies{goal}{vis}
 % \end{bmmdiagram}
-% \end{verbatim}
+% \end{modeltexmanualexample}
 %
 % \subsection{Relationships}
 % The commands of this table draw a line with the standard name as its label (override with the arrow-text keys of \textsf{modeltex-base}):
@@ -90,10 +95,10 @@
 %
 % \section{The TikZ language}
 % The node styles are \texttt{bmm end}, \texttt{bmm means}, \texttt{bmm directive}, \texttt{bmm influencer}, \texttt{bmm assessment}; the arrows \texttt{bmm relationship} and \texttt{bmm generalization}:
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % \node[bmm end] (g) {\scriptsize\itshape $\ll$Goal$\gg$ \\ \bfseries Grow};
 % \draw[bmm relationship] (g) -- (v);
-% \end{verbatim}
+% \end{modeltexmanualexample}
 %
 % \section{Examples}
 % \begin{enumerate}
@@ -111,7 +116,7 @@
 % \fi
 %
 % \subsection{Identification and dependencies}
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{modeltex-bmm}[2026/12/19 v0.2.0 Business Motivation Model with TikZ]
 \RequirePackage{modeltex-base}
@@ -122,10 +127,10 @@
 \definecolor{mtbmmdirective}{HTML}{DCEFD3}
 \definecolor{mtbmminfl}{HTML}{E4E4E4}
 \definecolor{mtbmmassess}{HTML}{FFF3B8}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 %
 % \subsection{The TikZ language}
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \tikzset{
   bmm node/.style={draw,thick,align=center,minimum width=30mm,minimum height=13mm,text width=27mm,inner sep=3pt,font=\small},
   bmm edge/.style={draw,thick},
@@ -137,18 +142,18 @@
   bmm relationship/.style={bmm edge,-{Straight Barb[length=2.8mm,width=3mm]}},
   bmm generalization/.style={bmm edge,-{Triangle[open,length=3mm,width=3mm]}},
   bmm grouping/.style={draw,thick,dashed,rounded corners=3mm,inner sep=6mm}}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 %
 % \subsection{The easy language}
 % \begin{environment}{bmmdiagram}
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \NewDocumentEnvironment{bmmdiagram}{O{}}
   {\begin{tikzpicture}[#1]\modeltexDefaultRoute{straight}}
   {\end{tikzpicture}}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % \end{environment}
 % Every element has a stereotype line and a bold name.
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \def\bmm@lq{\leavevmode\raisebox{.1ex}{\(\scriptstyle\ll\)}\,}\def\bmm@rq{\,\raisebox{.1ex}{\(\scriptstyle\gg\)}}
 \newcommand\bmm@el[5]{\modeltexMake{#1}{#2}{#3}{{\scriptsize\itshape\bmm@lq #4\bmm@rq}\\{\bfseries #5}}}
 \NewDocumentCommand\BMMVision{O{} m m}{\bmm@el{bmm end}{#1}{#2}{Vision}{#3}}
@@ -162,9 +167,9 @@
 \NewDocumentCommand\BMMInfluencer{O{} m m}{\bmm@el{bmm influencer}{#1}{#2}{Influencer}{#3}}
 \NewDocumentCommand\BMMAssessment{O{} m m}{\bmm@el{bmm assessment}{#1}{#2}{Assessment}{#3}}
 \NewDocumentCommand\BMMGroup{O{} m m m}{\modeltexMake{bmm grouping}{#1,label={[font=\small\bfseries]above:{#4}},fit=#3}{#2}{}}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % Relationships. The label is written with the arrow-text keys, near the middle of the line.
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \newcommand\mtbmmlink[5][]{\begingroup\modeltexLabelReset\modeltexLink[style={#2},#1]{#3}{#4}{#5}\endgroup}
 \NewDocumentCommand\BMMRelation{O{} m m m}{\mtbmmlink[#1]{bmm relationship}{#2}{#3}{\scriptsize #4}}
 \NewDocumentCommand\BMMMakesOperative{O{} m m}{\BMMRelation[#1]{#2}{#3}{makes operative}}
@@ -177,16 +182,16 @@
 \NewDocumentCommand\BMMDerives{O{} m m}{\BMMRelation[#1]{#2}{#3}{is derived from}}
 \NewDocumentCommand\BMMImpacts{O{} m m}{\BMMRelation[#1]{#2}{#3}{has impact in}}
 \NewDocumentCommand\BMMJudges{O{} m m}{\BMMRelation[#1]{#2}{#3}{identifies impact on}}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 %
 % \subsection{SWOT}
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \NewDocumentCommand\BMMSwot{m m m m}{%
   \begin{tabular}{|p{4.4cm}|p{4.4cm}|}\hline
     \rowcolor{mtbmmend}\textbf{Strengths} & \textbf{Weaknesses}\\\hline #1 & #2\\\hline
     \rowcolor{mtbmmassess}\textbf{Opportunities} & \textbf{Threats}\\\hline #3 & #4\\\hline
   \end{tabular}}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</package>
 % \fi
