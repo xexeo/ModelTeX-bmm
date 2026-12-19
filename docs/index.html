@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ModelTeX-bmm — Business Motivation Model</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<header class="site-header"><div class="wrap nav"><a class="nav-brand" href="./"><img src="favicon.svg" alt=""><span>ModelTeX<span class="suffix">-bmm</span></span></a><nav class="nav-links"><a href="#overview">Overview</a><a href="#install">Installation</a><a href="#scope">Scope</a><a href="https://github.com/xexeo/ModelTeX-bmm">GitHub ↗</a><a href="./">EN</a><a href="pt/">PT-BR</a></nav></div></header>
+<main><section class="hero"><div class="wrap"><img class="hero-logo" src="logo.svg" alt="ModelTeX-bmm"><h1>Business Motivation Model</h1><p class="lead">Business ends, means, influencers, assessments and labelled relationships.</p><p>v0.1.0 · LaTeX / TikZ · LPPL 1.3c</p><div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-bmm">Source ↗</a><a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX ↗</a></div></div></section>
+<section class="alt" id="overview"><div class="wrap"><h2>Overview</h2><p>Business ends, means, influencers, assessments and labelled relationships.</p><pre><code>\begin{bmmdiagram}
+  \BMMVision[at={(0,0)}]{vision}{Accessible education}
+  \BMMGoal[below=12mm of vision]{goal}{Improve retention}
+  \BMMObjective[below=12mm of goal]{objective}{Reduce dropout}
+  \BMMStrategy[right=18mm of goal]{strategy}{Socratic mentoring}
+  \BMMRelation[label pos=e]{goal}{vision}{supports}
+  \BMMRelation[label pos=e]{objective}{goal}{quantifies}
+  \BMMRelation{strategy}{goal}{supports}
+\end{bmmdiagram}</code></pre></div></section>
+<section id="install"><div class="wrap"><h2>Installation</h2><p><a href="https://github.com/xexeo/ModelTeX-base">base-magic</a></p><pre><code>pdflatex modeltex-bmm.ins
+pdflatex modeltex-bmm.dtx
+pdflatex examples/demo.tex</code></pre><p><a href="manual.pdf">PDF manual</a> · <a href="demo.pdf">Example PDF</a></p></div></section><section class="alt" id="scope"><div class="wrap"><h2>Scope</h2><p>The diagram syntax is a ModelTeX convention for the BMM metamodel, not an OMG-mandated graphical notation. Semantic multiplicities, relation validation and XMI import remain planned.</p><p><a href="https://www.omg.org/spec/BMM/1.3">BMM 1.3 ↗</a></p></div></section></main><footer><div class="wrap">Geraldo Xexéo · COPPE/UFRJ · ModelTeX</div></footer></body></html>

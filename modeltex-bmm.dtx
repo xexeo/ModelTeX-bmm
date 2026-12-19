@@ -1,0 +1,84 @@
+% \iffalse
+%<*driver>
+\documentclass[a4paper,11pt]{ltxdoc}
+\usepackage{modeltex-bmm}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\begin{document}
+\DocInput{modeltex-bmm.dtx}
+\end{document}
+%</driver>
+% \fi
+% \title{The \textsf{modeltex-bmm} package}
+% \author{Geraldo Xexéo \\ PESC/COPPE/UFRJ}
+% \date{19 December 2026 -- v0.1.0}
+% \maketitle
+% \begin{center}\includegraphics[width=.72\linewidth]{logo.pdf}\end{center}
+% \section{Overview}
+% Business ends, means, influencers, assessments and labelled relationships.
+% Based on \url{https://www.omg.org/spec/BMM/1.3}.
+% The diagram syntax is a ModelTeX convention for the BMM metamodel, not an OMG-mandated graphical notation. Semantic multiplicities, relation validation and XMI import remain planned.
+% \section{Easy language}
+% Node commands take optional TikZ keys, an identifier, and a label.
+% The example below uses the public interface.
+% \begin{verbatim}
+% \begin{bmmdiagram}
+%   \BMMVision[at={(0,0)}]{vision}{Accessible education}
+%   \BMMGoal[below=12mm of vision]{goal}{Improve retention}
+%   \BMMObjective[below=12mm of goal]{objective}{Reduce dropout}
+%   \BMMStrategy[right=18mm of goal]{strategy}{Socratic mentoring}
+%   \BMMRelation[label pos=e]{goal}{vision}{supports}
+%   \BMMRelation[label pos=e]{objective}{goal}{quantifies}
+%   \BMMRelation{strategy}{goal}{supports}
+% \end{bmmdiagram}
+% \end{verbatim}
+% \section{TikZ language}
+% All styles are exposed with a package-specific prefix. Use explicit
+% node coordinates or positioning keys. The shared base-magic offers
+% routing and arrow label options. No global route default is changed.
+% \section{Example}
+% \input{examples/demo-body.tex}
+% \StopEventually{}
+% \section{Implementation}
+% \iffalse
+%<*package>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modeltex-bmm}[2026/12/19 v0.1.0 Business Motivation Model]
+\RequirePackage{base-magic}
+\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,fit,calc,positioning}
+\definecolor{mtbmmaccent}{HTML}{A45C25}
+\definecolor{mtbmmsoft}{HTML}{FCF0E5}
+\tikzset{bmm node/.style={draw,thick,align=center,minimum width=24mm,
+ minimum height=10mm,text width=26mm,inner sep=3pt,font=\small,fill=white},
+ bmm color/.style={every node/.append style={draw=mtbmmaccent,fill=mtbmmsoft}},
+ bmm edge/.style={draw,thick}}
+\NewDocumentEnvironment{bmmdiagram}{O{}}{\begin{tikzpicture}[#1]\bmagicDefaultRoute{straight}}{\end{tikzpicture}}
+\newcommand\mtbmmlink[5][]{\begingroup\bmagicLabelReset\bmagicLink[style={#2},#1]{#3}{#4}{#5}\endgroup}
+\tikzset{
+ bmm end/.style={bmm node,rounded corners=3pt},
+ bmm means/.style={bmm node},
+ bmm influencer/.style={bmm node,ellipse},
+ bmm assessment/.style={bmm node,shape=diamond,aspect=2,text width=20mm},
+ bmm relationship/.style={bmm edge,-{Latex[open]}},
+ bmm grouping/.style={draw,dashed,rounded corners,inner sep=5pt}}
+% The BMM metamodel defines concepts and relations, not a mandatory diagram syntax.
+\NewDocumentCommand\BMMElement{O{} m m m m}{\node[bmm #2,#1](#3){\scriptsize #4\\\normalsize\bfseries #5};}
+\NewDocumentCommand\BMMVision{O{} m m}{\BMMElement[#1]{end}{#2}{Vision}{#3}}
+\NewDocumentCommand\BMMGoal{O{} m m}{\BMMElement[#1]{end}{#2}{Goal}{#3}}
+\NewDocumentCommand\BMMObjective{O{} m m}{\BMMElement[#1]{end}{#2}{Objective}{#3}}
+\NewDocumentCommand\BMMMission{O{} m m}{\BMMElement[#1]{means}{#2}{Mission}{#3}}
+\NewDocumentCommand\BMMStrategy{O{} m m}{\BMMElement[#1]{means}{#2}{Strategy}{#3}}
+\NewDocumentCommand\BMMTactic{O{} m m}{\BMMElement[#1]{means}{#2}{Tactic}{#3}}
+\NewDocumentCommand\BMMPolicy{O{} m m}{\BMMElement[#1]{means}{#2}{Business policy}{#3}}
+\NewDocumentCommand\BMMRule{O{} m m}{\BMMElement[#1]{means}{#2}{Business rule}{#3}}
+\NewDocumentCommand\BMMInfluencer{O{} m m}{\BMMElement[#1]{influencer}{#2}{Influencer}{#3}}
+\NewDocumentCommand\BMMAssessment{O{} m m}{\BMMElement[#1]{assessment}{#2}{Assessment}{#3}}
+\NewDocumentCommand\BMMRelation{O{} m m m}{\mtbmmlink[#1]{bmm relationship}{#2}{#3}{#4}}
+\NewDocumentCommand\BMMGroup{O{} m m m}{\node[bmm grouping,fit=#3,label=above:{#4},#1](#2){};}
+%    \end{macrocode}
+% \iffalse
+%</package>
+% \fi
+\endinput

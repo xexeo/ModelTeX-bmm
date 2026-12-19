@@ -1,0 +1,44 @@
+%%
+%% This is file `modeltex-bmm.sty',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% modeltex-bmm.dtx  (with options: `package')
+%% Copyright (C) 2026 Geraldo Xex^^c3^^a9o.
+%% LPPL 1.3c or later. Generated file; edit the dtx instead.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modeltex-bmm}[2026/12/19 v0.1.0 Business Motivation Model]
+\RequirePackage{base-magic}
+\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,fit,calc,positioning}
+\definecolor{mtbmmaccent}{HTML}{A45C25}
+\definecolor{mtbmmsoft}{HTML}{FCF0E5}
+\tikzset{bmm node/.style={draw,thick,align=center,minimum width=24mm,
+ minimum height=10mm,text width=26mm,inner sep=3pt,font=\small,fill=white},
+ bmm color/.style={every node/.append style={draw=mtbmmaccent,fill=mtbmmsoft}},
+ bmm edge/.style={draw,thick}}
+\NewDocumentEnvironment{bmmdiagram}{O{}}{\begin{tikzpicture}[#1]\bmagicDefaultRoute{straight}}{\end{tikzpicture}}
+\newcommand\mtbmmlink[5][]{\begingroup\bmagicLabelReset\bmagicLink[style={#2},#1]{#3}{#4}{#5}\endgroup}
+\tikzset{
+ bmm end/.style={bmm node,rounded corners=3pt},
+ bmm means/.style={bmm node},
+ bmm influencer/.style={bmm node,ellipse},
+ bmm assessment/.style={bmm node,shape=diamond,aspect=2,text width=20mm},
+ bmm relationship/.style={bmm edge,-{Latex[open]}},
+ bmm grouping/.style={draw,dashed,rounded corners,inner sep=5pt}}
+\NewDocumentCommand\BMMElement{O{} m m m m}{\node[bmm #2,#1](#3){\scriptsize #4\\\normalsize\bfseries #5};}
+\NewDocumentCommand\BMMVision{O{} m m}{\BMMElement[#1]{end}{#2}{Vision}{#3}}
+\NewDocumentCommand\BMMGoal{O{} m m}{\BMMElement[#1]{end}{#2}{Goal}{#3}}
+\NewDocumentCommand\BMMObjective{O{} m m}{\BMMElement[#1]{end}{#2}{Objective}{#3}}
+\NewDocumentCommand\BMMMission{O{} m m}{\BMMElement[#1]{means}{#2}{Mission}{#3}}
+\NewDocumentCommand\BMMStrategy{O{} m m}{\BMMElement[#1]{means}{#2}{Strategy}{#3}}
+\NewDocumentCommand\BMMTactic{O{} m m}{\BMMElement[#1]{means}{#2}{Tactic}{#3}}
+\NewDocumentCommand\BMMPolicy{O{} m m}{\BMMElement[#1]{means}{#2}{Business policy}{#3}}
+\NewDocumentCommand\BMMRule{O{} m m}{\BMMElement[#1]{means}{#2}{Business rule}{#3}}
+\NewDocumentCommand\BMMInfluencer{O{} m m}{\BMMElement[#1]{influencer}{#2}{Influencer}{#3}}
+\NewDocumentCommand\BMMAssessment{O{} m m}{\BMMElement[#1]{assessment}{#2}{Assessment}{#3}}
+\NewDocumentCommand\BMMRelation{O{} m m m}{\mtbmmlink[#1]{bmm relationship}{#2}{#3}{#4}}
+\NewDocumentCommand\BMMGroup{O{} m m m}{\node[bmm grouping,fit=#3,label=above:{#4},#1](#2){};}
+\endinput
+%%
+%% End of file `modeltex-bmm.sty'.
