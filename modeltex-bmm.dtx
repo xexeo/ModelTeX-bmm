@@ -131,6 +131,20 @@ GENERATED FILE: do not edit; change modeltex-bmm.dtx instead.
 % \end{bmmdiagram}}
 % \end{center}
 %
+% \section{Monochrome (Pure Black-and-White) Example}
+% Passing \texttt{monochrome} to \texttt{bmmdiagram} renders every element and relationship
+% strictly with pure white background and pure black foreground:
+% \begin{center}
+% \diagramfit{%
+% \begin{bmmdiagram}[monochrome]
+%   \BMMVision[at={(0,0)}]{v}{Market leadership}
+%   \BMMMission[at={(-4.4,-2.4)}]{m}{Deliver quality}
+%   \BMMGoal[at={(4.4,-2.4)}]{g}{Customer trust}
+%   \BMMMakesOperative{m}{v}
+%   \BMMAmplifies{g}{v}
+% \end{bmmdiagram}}
+% \end{center}
+%
 % \section{Complex BMM Diagram (Ends, Means, Directives, Influencer, Assessment)}
 % \begin{center}
 % \diagramfit{%
