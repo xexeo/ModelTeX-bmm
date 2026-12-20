@@ -5,13 +5,17 @@
 %% The original source files were:
 %%
 %% modeltex-bmm.dtx  (with options: `package')
-%% Copyright (C) 2026 Geraldo Xexéo.
-%% LPPL 1.3c or later. Generated file; edit the dtx instead.
+%% 
+%% modeltex-bmm -- OMG Business Motivation Model (BMM) diagrams over OMG DD 1.1 (modeltex-base)
+%% Copyright (C) 2026 Geraldo Xexéo
+%% Distributed under the LaTeX Project Public License, version 1.3c or later.
+%% GENERATED FILE: do not edit; change modeltex-bmm.dtx instead.
+%% 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-bmm}[2026/12/19 v0.2.0 Business Motivation Model with TikZ]
-\RequirePackage{modeltex-base}
+\ProvidesPackage{modeltex-bmm}[2026/12/20 v0.3.0 Business Motivation Model over OMG DD 1.1]
+\RequirePackage{modeltex-base}[2026/12/20]
 \RequirePackage{array,colortbl}
-\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,fit,calc,positioning}
+\usetikzlibrary{shapes.geometric,shapes.misc}
 \definecolor{mtbmmend}{HTML}{D6E9F8}
 \definecolor{mtbmmmeans}{HTML}{FCE4CC}
 \definecolor{mtbmmdirective}{HTML}{DCEFD3}
@@ -28,24 +32,33 @@
   bmm relationship/.style={bmm edge,-{Straight Barb[length=2.8mm,width=3mm]}},
   bmm generalization/.style={bmm edge,-{Triangle[open,length=3mm,width=3mm]}},
   bmm grouping/.style={draw,thick,dashed,rounded corners=3mm,inner sep=6mm}}
+\ModelTeXDeclareDiagramKind{bmm/motivation}{}
 \NewDocumentEnvironment{bmmdiagram}{O{}}
-  {\begin{tikzpicture}[#1]\modeltexDefaultRoute{straight}}
-  {\end{tikzpicture}}
+  {\begin{modeltexdiagram}[kind=bmm/motivation,#1]}
+  {\end{modeltexdiagram}}
 \def\bmm@lq{\leavevmode\raisebox{.1ex}{\(\scriptstyle\ll\)}\,}\def\bmm@rq{\,\raisebox{.1ex}{\(\scriptstyle\gg\)}}
-\newcommand\bmm@el[5]{\modeltexMake{#1}{#2}{#3}{{\scriptsize\itshape\bmm@lq #4\bmm@rq}\\{\bfseries #5}}}
-\NewDocumentCommand\BMMVision{O{} m m}{\bmm@el{bmm end}{#1}{#2}{Vision}{#3}}
-\NewDocumentCommand\BMMGoal{O{} m m}{\bmm@el{bmm end}{#1}{#2}{Goal}{#3}}
-\NewDocumentCommand\BMMObjective{O{} m m}{\bmm@el{bmm end}{#1}{#2}{Objective}{#3}}
-\NewDocumentCommand\BMMMission{O{} m m}{\bmm@el{bmm means}{#1}{#2}{Mission}{#3}}
-\NewDocumentCommand\BMMStrategy{O{} m m}{\bmm@el{bmm means}{#1}{#2}{Strategy}{#3}}
-\NewDocumentCommand\BMMTactic{O{} m m}{\bmm@el{bmm means}{#1}{#2}{Tactic}{#3}}
-\NewDocumentCommand\BMMPolicy{O{} m m}{\bmm@el{bmm directive}{#1}{#2}{Business policy}{#3}}
-\NewDocumentCommand\BMMRule{O{} m m}{\bmm@el{bmm directive}{#1}{#2}{Business rule}{#3}}
-\NewDocumentCommand\BMMInfluencer{O{} m m}{\bmm@el{bmm influencer}{#1}{#2}{Influencer}{#3}}
-\NewDocumentCommand\BMMAssessment{O{} m m}{\bmm@el{bmm assessment}{#1}{#2}{Assessment}{#3}}
-\NewDocumentCommand\BMMGroup{O{} m m m}{\modeltexMake{bmm grouping}{#1,label={[font=\small\bfseries]above:{#4}},fit=#3}{#2}{}}
-\newcommand\mtbmmlink[5][]{\begingroup\modeltexLabelReset\modeltexLink[style={#2},#1]{#3}{#4}{#5}\endgroup}
-\NewDocumentCommand\BMMRelation{O{} m m m}{\mtbmmlink[#1]{bmm relationship}{#2}{#3}{\scriptsize #4}}
+\ModelTeXDefineShapeCommand\bmm@end{bmm/end}{bmm end}
+\ModelTeXDefineShapeCommand\bmm@means{bmm/means}{bmm means}
+\ModelTeXDefineShapeCommand\bmm@dir{bmm/directive}{bmm directive}
+\ModelTeXDefineShapeCommand\bmm@infl{bmm/influencer}{bmm influencer}
+\ModelTeXDefineShapeCommand\bmm@ass{bmm/assessment}{bmm assessment}
+\newcommand\bmm@el[5]{#1[#2]{#3}{{\scriptsize\itshape\bmm@lq #4\bmm@rq}\\{\bfseries #5}}}
+\NewDocumentCommand\BMMVision{O{} m +m}{\bmm@el\bmm@end{#1}{#2}{Vision}{#3}}
+\NewDocumentCommand\BMMGoal{O{} m +m}{\bmm@el\bmm@end{#1}{#2}{Goal}{#3}}
+\NewDocumentCommand\BMMObjective{O{} m +m}{\bmm@el\bmm@end{#1}{#2}{Objective}{#3}}
+\NewDocumentCommand\BMMMission{O{} m +m}{\bmm@el\bmm@means{#1}{#2}{Mission}{#3}}
+\NewDocumentCommand\BMMStrategy{O{} m +m}{\bmm@el\bmm@means{#1}{#2}{Strategy}{#3}}
+\NewDocumentCommand\BMMTactic{O{} m +m}{\bmm@el\bmm@means{#1}{#2}{Tactic}{#3}}
+\NewDocumentCommand\BMMPolicy{O{} m +m}{\bmm@el\bmm@dir{#1}{#2}{Business policy}{#3}}
+\NewDocumentCommand\BMMRule{O{} m +m}{\bmm@el\bmm@dir{#1}{#2}{Business rule}{#3}}
+\NewDocumentCommand\BMMInfluencer{O{} m +m}{\bmm@el\bmm@infl{#1}{#2}{Influencer}{#3}}
+\NewDocumentCommand\BMMAssessment{O{} m +m}{\bmm@el\bmm@ass{#1}{#2}{Assessment}{#3}}
+\NewDocumentCommand\BMMGroup{O{} m m +m}{%
+  \ModelTeXIfCollectingTF
+    {\ModelTeXViewAnnotation{\BMMGroup[#1]{#2}{#3}{#4}}}
+    {\begin{scope}[on background layer]\modeltexMake{bmm grouping}{#1,label={[font=\small\bfseries]above:{#4}},fit=#3}{#2}{}\end{scope}}}
+\ModelTeXDefineConnectorCommand\bmm@rel{bmm/relation}{bmm relationship}
+\NewDocumentCommand\BMMRelation{O{} m m +m}{\bmm@rel[#1]{#2}{#3}{\scriptsize #4}}
 \NewDocumentCommand\BMMMakesOperative{O{} m m}{\BMMRelation[#1]{#2}{#3}{makes operative}}
 \NewDocumentCommand\BMMAmplifies{O{} m m}{\BMMRelation[#1]{#2}{#3}{amplifies}}
 \NewDocumentCommand\BMMQuantifies{O{} m m}{\BMMRelation[#1]{#2}{#3}{quantifies}}

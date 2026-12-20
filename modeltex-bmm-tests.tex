@@ -1,0 +1,71 @@
+\documentclass{article}
+\usepackage{modeltex-bmm}
+\ExplSyntaxOn
+\msg_new:nnn {bmm-test} {failed} {#1}
+\cs_new_protected:Npn \__bmm_test_assert:nn #1#2
+  {\str_if_eq:eeF {#1}{#2}{\msg_fatal:nnn {bmm-test}{failed}{Expected~'#2',~got~'#1'.}}}
+\NewDocumentCommand \BMMTestAssertModel {m m}
+  {\__bmm_test_assert:nn {\ModelTeXGetModelElement{#1}}{#2}}
+\NewDocumentCommand \BMMTestExpectedErrors {}
+  {
+    \msg_redirect_name:nnn {modeltex}{unknown-endpoint}{warning}
+    \msg_redirect_name:nnn {modeltex}{duplicate-id}{warning}
+  }
+\ExplSyntaxOff
+\begin{document}
+\begin{bmmdiagram}
+  \BMMMakesOperative{m.out}{v.in}
+  \ModelTeXViewPort{m}{out}{north}
+  \ModelTeXViewPort{v}{in}{south}
+  \BMMVision[at={(0,2.5)}]{v}{Top quality}
+  \BMMMission[at={(0,0)}]{m}{Deliver fast}
+\end{bmmdiagram}
+\typeout{BMM TEST forward passed}
+
+\begingroup
+\BMMTestExpectedErrors
+\begin{bmmdiagram}
+  \BMMGoal[at={(0,0)}]{g1}{A}
+  \BMMGoal[at={(4,0)}]{g1}{Dup}
+  \BMMAmplifies{g1}{missing}
+\end{bmmdiagram}
+\endgroup
+\typeout{BMM TEST invalid passed}
+
+\begin{bmmdiagram}
+  \ModelTeXModelElement{dom-goal}{Goal}{Growth}
+  \BMMGoal[model=dom-goal,bounds={0,0,3.2cm,1.3cm}]{g1}{Grow A}
+  \BMMGoal[model=dom-goal,bounds={6,0,3.2cm,1.3cm}]{g2}{Grow B}
+  \BMMRelation[waypoints={(3,1.2)},label pos=n]{g1.n}{g2.n}{aligns}
+  \ModelTeXViewAnnotation{\BMMTestAssertModel{g1}{dom-goal}\BMMTestAssertModel{g2}{dom-goal}}
+\end{bmmdiagram}
+\typeout{BMM TEST omgdd passed}
+
+\begin{bmmdiagram}
+  \BMMVision[at={(0,2.5)}]{v}{V}
+  \BMMGoal[at={(4.5,2.5)}]{g}{G}
+  \BMMObjective[at={(9,2.5)}]{o}{O}
+  \BMMMission[at={(0,0)}]{m}{M}
+  \BMMStrategy[at={(4.5,0)}]{s}{S}
+  \BMMTactic[at={(9,0)}]{t}{T}
+  \BMMPolicy[at={(0,-2.5)}]{p}{P}
+  \BMMRule[at={(4.5,-2.5)}]{r}{R}
+  \BMMInfluencer[at={(9,-2.5)}]{i}{I}
+  \BMMAssessment[at={(4.5,-5)}]{a}{A}
+  \BMMGroup{ends}{(v)(g)(o)}{Ends}
+  \BMMMakesOperative{m}{v} \BMMAmplifies{g}{v} \BMMQuantifies{o}{g}
+  \BMMChannels{s}{g} \BMMImplements{t}{s} \BMMComponentOf{s}{m}
+  \BMMGoverns{p}{s} \BMMDerives{r}{p} \BMMImpacts{i}{a} \BMMJudges{a}{s}
+\end{bmmdiagram}
+\par\BMMSwot{S}{W}{O}{T}\par
+\typeout{BMM TEST elements passed}
+
+\begin{tikzpicture}
+  \BMMVision[at={(0,2)}]{iv}{V}
+  \BMMMission[at={(0,0)}]{im}{M}
+  \BMMMakesOperative{im}{iv}
+\end{tikzpicture}
+\begin{bmmdiagram}\BMMGoal{g}{First}\end{bmmdiagram}
+\begin{bmmdiagram}\BMMGoal{g}{Second}\end{bmmdiagram}
+\typeout{BMM TEST isolation passed}
+\end{document}

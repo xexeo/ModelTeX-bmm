@@ -1,9 +1,21 @@
+%% modeltex-bmm.ins -- classic installation: latex modeltex-bmm.ins
 \input docstrip.tex
 \keepsilent
 \askforoverwritefalse
 \preamble
-Copyright (C) 2026 Geraldo Xexéo.
-LPPL 1.3c or later. Generated file; edit the dtx instead.
+
+modeltex-bmm -- OMG Business Motivation Model (BMM) diagrams over OMG DD 1.1 (modeltex-base)
+Copyright (C) 2026 Geraldo Xexéo
+Distributed under the LaTeX Project Public License, version 1.3c or later.
+GENERATED FILE: do not edit; change modeltex-bmm.dtx instead.
+
 \endpreamble
-\generate{\file{modeltex-bmm.sty}{\from{modeltex-bmm.dtx}{package}}}
+\generate{
+  \file{modeltex-bmm.sty}{\from{modeltex-bmm.dtx}{package}}
+}
+\nopreamble
+\nopostamble
+\generate{
+  \file{modeltex-bmm-tests.tex}{\from{modeltex-bmm.dtx}{test}}
+}
 \endbatchfile

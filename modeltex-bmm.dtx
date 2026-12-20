@@ -1,20 +1,49 @@
 % \iffalse meta-comment
 %
-% modeltex-bmm.dtx -- Business Motivation Model (ends, means, influencers, assessments) with TikZ
+% modeltex-bmm.dtx -- OMG Business Motivation Model (BMM) over OMG DD 1.1 (modeltex-base)
 % Copyright (C) 2026 Geraldo Xexéo
 % Distributed under the LaTeX Project Public License (LPPL), version 1.3c or later.
 %
-% Run  latex modeltex-bmm.ins  to generate modeltex-bmm.sty (the .ins is written by hand),
-% and  lualatex modeltex-bmm.dtx  (three times) to typeset this manual.
+% Run  latex modeltex-bmm.ins  to generate modeltex-bmm.sty and modeltex-bmm-tests.tex.
+% Run  lualatex modeltex-bmm.dtx  (twice) to typeset this manual.
 % \fi
 %
 % \iffalse
 %<*driver>
+\begingroup
+\input docstrip.tex
+\keepsilent
+\askforoverwritefalse
+\preamble
+
+modeltex-bmm -- OMG Business Motivation Model (BMM) diagrams over OMG DD 1.1 (modeltex-base)
+Copyright (C) 2026 Geraldo Xexéo
+Distributed under the LaTeX Project Public License, version 1.3c or later.
+GENERATED FILE: do not edit; change modeltex-bmm.dtx instead.
+
+\endpreamble
+\generate{
+  \file{modeltex-bmm.sty}{\from{modeltex-bmm.dtx}{package}}
+}
+\nopreamble
+\nopostamble
+\generate{
+  \file{modeltex-bmm-tests.tex}{\from{modeltex-bmm.dtx}{test}}
+}
+\endgroup
 \documentclass[a4paper,11pt]{ltxdoc}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\ifdefined\directlua
+  \usepackage{fontspec}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[margin=22mm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{modeltex-bmm}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \EnableCrossrefs
 \PageIndex
 \RecordChanges
@@ -31,106 +60,230 @@
 %</driver>
 % \fi
 %
-% \CheckSum{0}
+% \GetFileInfo{modeltex-bmm.sty}
 % \changes{v0.1.0}{2026/12/19}{First version}
-% \changes{v0.2.0}{2026/12/19}{Visual convention by category with stereotype, one command for each named relationship of the OMG metamodel (clause 8 to 10), SWOT assessment helper, full manual}
+% \changes{v0.2.0}{2026/12/19}{Visual convention by category with stereotype, named OMG metamodel relationships, SWOT helper}
+% \changes{v0.3.0}{2026/12/20}{Migrated to OMG DD 1.1 (modeltex-base v0.6.2), 4-phase manual, and executable test suite}
 %
-% \title{The \textsf{modeltex-bmm} package\\\large Business Motivation Model diagrams with TikZ, version 0.2.0}
-% \author{Geraldo Xexéo\\PESC/COPPE/UFRJ}
-% \date{19 December 2026}
+% \title{The \textsf{modeltex-bmm} Package\\\large Version \fileversion{} --- OMG Business Motivation Model Diagrams over OMG DD 1.1}
+% \author{Geraldo Xexéo\\ Programa de Engenharia de Sistemas e Computação, COPPE\\ Universidade Federal do Rio de Janeiro}
+% \date{20 December 2026}
 % \maketitle
 %
 % \begin{abstract}\noindent
-% \textsf{modeltex-bmm} draws motivation models after the OMG \emph{Business Motivation Model} (BMM 1.1): \emph{ends} (vision, goal, objective), \emph{means}
-% (mission, strategy, tactic, business policy, business rule), \emph{influencers} and \emph{assessments}, joined by the named relationships of the metamodel.
-% It belongs to the ModelTeX family and uses \textsf{modeltex-base}; it works with pdfLaTeX and LuaLaTeX.
+% \textsf{modeltex-bmm} typesets OMG \emph{Business Motivation Model} (BMM~1.3) diagrams
+% directly in \LaTeX{} and TikZ over the OMG Diagram Definition~1.1 core of
+% \textsf{modeltex-base}~v0.6.2. It covers \emph{Ends} (Vision, Goal, Objective),
+% \emph{Means} (Mission, Strategy, Tactic, Business Policy, Business Rule),
+% \emph{Influencers}, \emph{Assessments}, named OMG metamodel relationships, groupings, and
+% SWOT tables—with forward references, semantic ports, \texttt{model=} bindings, DC
+% \texttt{bounds=}, DI \texttt{waypoints=}, and immediate TikZ fallback under both
+% pdf\LaTeX{} and Lua\LaTeX{}.
 % \end{abstract}
 %
 % \tableofcontents
+% \clearpage
 %
-% \section{Introduction}
-% The standard defines the BMM as a \emph{metamodel} (in UML, clauses 8 to 10) and does not prescribe a diagram syntax. This package fixes a
-% simple visual convention, so that categories are recognised at a glance, and uses \emph{exactly} the relationship names of the metamodel for the arrows:
-% \begin{center}\small\begin{tabular}{@{}lll@{}}
-% \textbf{Category} & \textbf{Shape and colour} & \textbf{Commands}\\\hline
-% End & rounded rectangle, blue & \cs{BMMVision}, \cs{BMMGoal}, \cs{BMMObjective}\\
-% Means (course of action) & rectangle, orange & \cs{BMMMission}, \cs{BMMStrategy}, \cs{BMMTactic}\\
-% Means (directive) & rectangle, green & \cs{BMMPolicy}, \cs{BMMRule}\\
-% Influencer & ellipse, grey & \cs{BMMInfluencer}\\
-% Assessment & diamond, yellow & \cs{BMMAssessment}
-% \end{tabular}\end{center}
-% Each element shows its category in a stereotype, \texttt{$\ll$Goal$\gg$}, above its name.
+% \part{Introduction to the Package}
 %
-% \section{The easy language}
-% A diagram is a \texttt{bmmdiagram} environment; elements are \cs{BMM}\meta{Element}\oarg{keys}\marg{id}\marg{text} with the keys \texttt{at=}, \texttt{color=} and any TikZ key.
-% \DescribeMacro{bmmdiagram}\DescribeMacro{\BMMVision}\DescribeMacro{\BMMGoal}\DescribeMacro{\BMMObjective}\DescribeMacro{\BMMMission}\DescribeMacro{\BMMStrategy}
-% \DescribeMacro{\BMMTactic}\DescribeMacro{\BMMPolicy}\DescribeMacro{\BMMRule}\DescribeMacro{\BMMInfluencer}\DescribeMacro{\BMMAssessment}
+% \section{BMM Scope and OMG DD 1.1 Responsibilities}
+% Because the OMG BMM specification defines a UML metamodel without a prescriptive visual
+% syntax, \textsf{modeltex-bmm} fixes a clean category-coded visual convention (Ends =
+% rounded blue, Courses of Action = orange rectangle, Directives = green rectangle,
+% Influencers = gray ellipse, Assessments = yellow diamond) and uses the exact OMG
+% relationship names on connectors.
+% \begin{center}
+% \small
+% \begin{tabularx}{\linewidth}{@{}lXX@{}}
+%   \toprule
+%   \textbf{OMG DD Layer} & \textbf{\textsf{modeltex-base} (Shared Core)} & \textbf{\textsf{modeltex-bmm} (Notation)} \\
+%   \midrule
+%   \textbf{Domain Model} & Tracks \cs{ModelTeXModelElement} and \texttt{model=} occurrences. & Defines BMM Ends, Means, Directives, Influencers, Assessments, and metamodel relation labels. \\
+%   \textbf{DC (Common)} & Provides \texttt{at=}, \texttt{bounds=\{x,y,w,h\}}, and \texttt{waypoints=}. & Supplies BMM node aspect ratios and SWOT table formatting. \\
+%   \textbf{DI (Interchange)} & Owns \texttt{modeltexdiagram}, deferred validation, ports, and groups. & Declares \texttt{bmm/motivation} diagram kind and \texttt{bmmdiagram} environment. \\
+%   \textbf{DG (Graphics)} & Owns scoped styles, markers, factories, routes, and labels. & Supplies BMM category styles, stereotype headers, and relationship arrows. \\
+%   \bottomrule
+% \end{tabularx}
+% \end{center}
+%
+% \clearpage
+% \part{Introduction to BMM Models and Examples}
+%
+% \section{Minimal BMM Diagram (Forward Reference)}
+% Inside \texttt{bmmdiagram}, relationships can be declared before elements:
 % \begin{modeltexmanualexample}
 % \begin{bmmdiagram}
-%   \BMMVision[at={(0,0)}]{vis}{Be the best pizza place}
-%   \BMMMission[at={(-5,-2.4)}]{mis}{Serve fresh pizza}
-%   \BMMGoal[at={(5,-2.4)}]{goal}{Happy customers}
 %   \BMMMakesOperative{mis}{vis}
 %   \BMMAmplifies{goal}{vis}
+%   \BMMVision[at={(0,0)}]{vis}{Be the best pizza place}
+%   \BMMMission[at={(-4.4,-2.4)}]{mis}{Serve fresh pizza}
+%   \BMMGoal[at={(4.4,-2.4)}]{goal}{Happy customers}
 % \end{bmmdiagram}
 % \end{modeltexmanualexample}
+% \begin{center}
+% \diagramfit{%
+% \begin{bmmdiagram}
+%   \BMMMakesOperative{mis}{vis}
+%   \BMMAmplifies{goal}{vis}
+%   \BMMVision[at={(0,0)}]{vis}{Be the best pizza place}
+%   \BMMMission[at={(-4.4,-2.4)}]{mis}{Serve fresh pizza}
+%   \BMMGoal[at={(4.4,-2.4)}]{goal}{Happy customers}
+% \end{bmmdiagram}}
+% \end{center}
 %
-% \subsection{Relationships}
-% The commands of this table draw a line with the standard name as its label (override with the arrow-text keys of \textsf{modeltex-base}):
-% \begin{center}\small\begin{tabular}{@{}ll@{}}
-% \cs{BMMMakesOperative}\marg{mission}\marg{vision} & Mission makes operative Vision\\
-% \cs{BMMAmplifies}\marg{goal}\marg{vision} & Goal amplifies Vision\\
-% \cs{BMMQuantifies}\marg{objective}\marg{goal} & Objective quantifies Goal\\
-% \cs{BMMChannels}\marg{strategy}\marg{goal} & Strategy channels efforts towards Goal\\
-% \cs{BMMImplements}\marg{tactic}\marg{strategy} & Tactic implements Strategy\\
-% \cs{BMMComponentOf}\marg{strategy}\marg{mission} & Strategy is a component of the plan for Mission\\
-% \cs{BMMGoverns}\marg{policy}\marg{course} & Business policy governs Course of action\\
-% \cs{BMMDerives}\marg{rule}\marg{policy} & Business rule is derived from Business policy\\
-% \cs{BMMImpacts}\marg{influencer}\marg{assessment} & Influencer has impact in an Assessment\\
-% \cs{BMMJudges}\marg{assessment}\marg{element} & Assessment identifies impact on End or Means\\
-% \cs{BMMRelation}\oarg{keys}\marg{from}\marg{to}\marg{text} & any other relationship
-% \end{tabular}\end{center}
-% \DescribeMacro{\BMMGroup}\cs{BMMGroup}\oarg{keys}\marg{id}\marg{nodes}\marg{title} draws a dashed frame around \meta{nodes}, written as for the TikZ key \texttt{fit}, \texttt{(a)(b)}; use it for ``Ends'' and ``Means''.
-% \DescribeMacro{\BMMSwot}\cs{BMMSwot}\marg{strengths}\marg{weaknesses}\marg{opportunities}\marg{threats} prints a SWOT assessment table.
+% \section{Complex BMM Diagram (Ends, Means, Directives, Influencer, Assessment)}
+% \begin{center}
+% \diagramfit{%
+% \begin{bmmdiagram}
+%   \BMMGoal[at={(0,2.6)}]{g}{Cut delivery time}
+%   \BMMObjective[at={(5.2,2.6)}]{o}{Under 30 min}
+%   \BMMStrategy[at={(0,0)}]{s}{Route optimization}
+%   \BMMTactic[at={(5.2,0)}]{t}{Live GPS dispatch}
+%   \BMMPolicy[at={(0,-2.6)}]{p}{Safety first}
+%   \BMMRule[at={(5.2,-2.6)}]{r}{Max 50 km/h}
+%   \BMMInfluencer[at={(-5.4,1.3)}]{i}{Urban traffic}
+%   \BMMAssessment[at={(-5.4,-1.5)}]{a}{High delay risk}
+%   \BMMQuantifies[label pos=n]{o}{g}
+%   \BMMChannels[label pos=e]{s}{g}
+%   \BMMImplements[label pos=n]{t}{s}
+%   \BMMGoverns[label pos=e]{p}{s}
+%   \BMMDerives[label pos=n]{r}{p}
+%   \BMMImpacts[label pos=w]{i}{a}
+%   \BMMJudges[label pos=s]{a}{s}
+% \end{bmmdiagram}}
+% \end{center}
 %
-% \section{The TikZ language}
-% The node styles are \texttt{bmm end}, \texttt{bmm means}, \texttt{bmm directive}, \texttt{bmm influencer}, \texttt{bmm assessment}; the arrows \texttt{bmm relationship} and \texttt{bmm generalization}:
-% \begin{modeltexmanualexample}
-% \node[bmm end] (g) {\scriptsize\itshape $\ll$Goal$\gg$ \\ \bfseries Grow};
-% \draw[bmm relationship] (g) -- (v);
-% \end{modeltexmanualexample}
+% \clearpage
+% \part{Reference Manual and Verification}
 %
-% \section{Examples}
-% \begin{enumerate}
-% \item Vision, mission, goal and objective: \texttt{docs/ex-ends.png}, source \texttt{examples/ex-ends.tex}.
-% \item Means, directives, influencer and assessment: \texttt{docs/ex-means.png}, source \texttt{examples/ex-means.tex}.
-% \item SWOT: \texttt{docs/ex-swot.png}, source \texttt{examples/ex-swot.tex}.
-% \end{enumerate}
-% \IndexPrologue{}
+% \section{Environment, Elements, Relationships, and SWOT}
+% \begin{description}
+%   \item[] \DescribeEnv{bmmdiagram}\texttt{bmmdiagram}\oarg{keys}\par
+%     Opens \texttt{modeltexdiagram[kind=bmm/motivation,\#1]}.
+%   \item[] \textbf{Element Macros} (\texttt{\textbackslash BMMX[keys]\{id\}\{label\}}):\par
+%     \cs{BMMVision}, \cs{BMMGoal}, \cs{BMMObjective}, \cs{BMMMission}, \cs{BMMStrategy},
+%     \cs{BMMTactic}, \cs{BMMPolicy}, \cs{BMMRule}, \cs{BMMInfluencer}, \cs{BMMAssessment}.
+%   \item[] \textbf{Relationship Macros:}\par
+%     \cs{BMMRelation}\oarg{keys}\marg{from}\marg{to}\marg{text} and the ten named OMG
+%     metamodel shorthands: \cs{BMMMakesOperative}, \cs{BMMAmplifies}, \cs{BMMQuantifies},
+%     \cs{BMMChannels}, \cs{BMMImplements}, \cs{BMMComponentOf}, \cs{BMMGoverns},
+%     \cs{BMMDerives}, \cs{BMMImpacts}, \cs{BMMJudges}.
+%   \item[] \textbf{Groupings \& SWOT:}\par
+%     \cs{BMMGroup}\oarg{keys}\marg{id}\marg{fit-nodes}\marg{title} and
+%     \cs{BMMSwot}\marg{S}\marg{W}\marg{O}\marg{T}.
+% \end{description}
+%
+% \section{Verification and Executable Test Suite}
+% DocStrip extracts \texttt{modeltex-bmm-tests.tex} under guard \texttt{test}. Five
+% automated tests verify forward references + semantic ports, invalid view suppression,
+% OMG~DD \texttt{model=}/\texttt{bounds=}/\texttt{waypoints=}, all 10 elements + 11
+% relationships + \cs{BMMGroup} + \cs{BMMSwot}, and immediate TikZ mode + isolation.
+% \VerbatimInput[fontsize=\scriptsize,numbers=left,xleftmargin=2em,breaklines=true]{modeltex-bmm-tests.tex}
 %
 % \StopEventually{\PrintChanges\PrintIndex}
+% \clearpage
+% \part{Implementation}
 %
-% \section{Implementation}
+% \iffalse
+%<*test>
+\documentclass{article}
+\usepackage{modeltex-bmm}
+\ExplSyntaxOn
+\msg_new:nnn {bmm-test} {failed} {#1}
+\cs_new_protected:Npn \__bmm_test_assert:nn #1#2
+  {\str_if_eq:eeF {#1}{#2}{\msg_fatal:nnn {bmm-test}{failed}{Expected~'#2',~got~'#1'.}}}
+\NewDocumentCommand \BMMTestAssertModel {m m}
+  {\__bmm_test_assert:nn {\ModelTeXGetModelElement{#1}}{#2}}
+\NewDocumentCommand \BMMTestExpectedErrors {}
+  {
+    \msg_redirect_name:nnn {modeltex}{unknown-endpoint}{warning}
+    \msg_redirect_name:nnn {modeltex}{duplicate-id}{warning}
+  }
+\ExplSyntaxOff
+\begin{document}
+% 1. Forward references and semantic ports.
+\begin{bmmdiagram}
+  \BMMMakesOperative{m.out}{v.in}
+  \ModelTeXViewPort{m}{out}{north}
+  \ModelTeXViewPort{v}{in}{south}
+  \BMMVision[at={(0,2.5)}]{v}{Top quality}
+  \BMMMission[at={(0,0)}]{m}{Deliver fast}
+\end{bmmdiagram}
+\typeout{BMM TEST forward passed}
+
+% 2. Invalid view suppression.
+\begingroup
+\BMMTestExpectedErrors
+\begin{bmmdiagram}
+  \BMMGoal[at={(0,0)}]{g1}{A}
+  \BMMGoal[at={(4,0)}]{g1}{Dup}
+  \BMMAmplifies{g1}{missing}
+\end{bmmdiagram}
+\endgroup
+\typeout{BMM TEST invalid passed}
+
+% 3. OMG DD: model=, bounds=, waypoints=.
+\begin{bmmdiagram}
+  \ModelTeXModelElement{dom-goal}{Goal}{Growth}
+  \BMMGoal[model=dom-goal,bounds={0,0,3.2cm,1.3cm}]{g1}{Grow A}
+  \BMMGoal[model=dom-goal,bounds={6,0,3.2cm,1.3cm}]{g2}{Grow B}
+  \BMMRelation[waypoints={(3,1.2)},label pos=n]{g1.n}{g2.n}{aligns}
+  \ModelTeXViewAnnotation{\BMMTestAssertModel{g1}{dom-goal}\BMMTestAssertModel{g2}{dom-goal}}
+\end{bmmdiagram}
+\typeout{BMM TEST omgdd passed}
+
+% 4. All elements, relationships, BMMGroup, and BMMSwot.
+\begin{bmmdiagram}
+  \BMMVision[at={(0,2.5)}]{v}{V}
+  \BMMGoal[at={(4.5,2.5)}]{g}{G}
+  \BMMObjective[at={(9,2.5)}]{o}{O}
+  \BMMMission[at={(0,0)}]{m}{M}
+  \BMMStrategy[at={(4.5,0)}]{s}{S}
+  \BMMTactic[at={(9,0)}]{t}{T}
+  \BMMPolicy[at={(0,-2.5)}]{p}{P}
+  \BMMRule[at={(4.5,-2.5)}]{r}{R}
+  \BMMInfluencer[at={(9,-2.5)}]{i}{I}
+  \BMMAssessment[at={(4.5,-5)}]{a}{A}
+  \BMMGroup{ends}{(v)(g)(o)}{Ends}
+  \BMMMakesOperative{m}{v} \BMMAmplifies{g}{v} \BMMQuantifies{o}{g}
+  \BMMChannels{s}{g} \BMMImplements{t}{s} \BMMComponentOf{s}{m}
+  \BMMGoverns{p}{s} \BMMDerives{r}{p} \BMMImpacts{i}{a} \BMMJudges{a}{s}
+\end{bmmdiagram}
+\par\BMMSwot{S}{W}{O}{T}\par
+\typeout{BMM TEST elements passed}
+
+% 5. Immediate TikZ mode and isolation.
+\begin{tikzpicture}
+  \BMMVision[at={(0,2)}]{iv}{V}
+  \BMMMission[at={(0,0)}]{im}{M}
+  \BMMMakesOperative{im}{iv}
+\end{tikzpicture}
+\begin{bmmdiagram}\BMMGoal{g}{First}\end{bmmdiagram}
+\begin{bmmdiagram}\BMMGoal{g}{Second}\end{bmmdiagram}
+\typeout{BMM TEST isolation passed}
+\end{document}
+%</test>
+% \fi
+%
+% \section{Implementation of \textsf{modeltex-bmm}}
 % \iffalse
 %<*package>
 % \fi
 %
-% \subsection{Identification and dependencies}
+% \subsection{Header, Palette, and TikZ Styles}
+% \textbf{Purpose:} Loads \textsf{modeltex-base}~v0.6.2 and defines BMM colors and
+% category-specific TikZ styles.
 %    \begin{modeltexmanualcode}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-bmm}[2026/12/19 v0.2.0 Business Motivation Model with TikZ]
-\RequirePackage{modeltex-base}
+\ProvidesPackage{modeltex-bmm}[2026/12/20 v0.3.0 Business Motivation Model over OMG DD 1.1]
+\RequirePackage{modeltex-base}[2026/12/20]
 \RequirePackage{array,colortbl}
-\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,fit,calc,positioning}
+\usetikzlibrary{shapes.geometric,shapes.misc}
 \definecolor{mtbmmend}{HTML}{D6E9F8}
 \definecolor{mtbmmmeans}{HTML}{FCE4CC}
 \definecolor{mtbmmdirective}{HTML}{DCEFD3}
 \definecolor{mtbmminfl}{HTML}{E4E4E4}
 \definecolor{mtbmmassess}{HTML}{FFF3B8}
-%    \end{modeltexmanualcode}
-%
-% \subsection{The TikZ language}
-%    \begin{modeltexmanualcode}
 \tikzset{
   bmm node/.style={draw,thick,align=center,minimum width=30mm,minimum height=13mm,text width=27mm,inner sep=3pt,font=\small},
   bmm edge/.style={draw,thick},
@@ -144,34 +297,39 @@
   bmm grouping/.style={draw,thick,dashed,rounded corners=3mm,inner sep=6mm}}
 %    \end{modeltexmanualcode}
 %
-% \subsection{The easy language}
-% \begin{environment}{bmmdiagram}
+% \subsection{OMG DD 1.1 Registration: Diagram, Stereotyped Shapes, Relationships, and SWOT}
+% \textbf{Purpose:} Registers \texttt{bmm/motivation}, defines all 10 BMM elements via
+% \cs{ModelTeXDefineShapeCommand} (with stereotype header formatting), defines
+% \cs{BMMRelation} via \cs{ModelTeXDefineConnectorCommand}, and provides \cs{BMMGroup} and
+% \cs{BMMSwot}.
 %    \begin{modeltexmanualcode}
+\ModelTeXDeclareDiagramKind{bmm/motivation}{}
 \NewDocumentEnvironment{bmmdiagram}{O{}}
-  {\begin{tikzpicture}[#1]\modeltexDefaultRoute{straight}}
-  {\end{tikzpicture}}
-%    \end{modeltexmanualcode}
-% \end{environment}
-% Every element has a stereotype line and a bold name.
-%    \begin{modeltexmanualcode}
+  {\begin{modeltexdiagram}[kind=bmm/motivation,#1]}
+  {\end{modeltexdiagram}}
 \def\bmm@lq{\leavevmode\raisebox{.1ex}{\(\scriptstyle\ll\)}\,}\def\bmm@rq{\,\raisebox{.1ex}{\(\scriptstyle\gg\)}}
-\newcommand\bmm@el[5]{\modeltexMake{#1}{#2}{#3}{{\scriptsize\itshape\bmm@lq #4\bmm@rq}\\{\bfseries #5}}}
-\NewDocumentCommand\BMMVision{O{} m m}{\bmm@el{bmm end}{#1}{#2}{Vision}{#3}}
-\NewDocumentCommand\BMMGoal{O{} m m}{\bmm@el{bmm end}{#1}{#2}{Goal}{#3}}
-\NewDocumentCommand\BMMObjective{O{} m m}{\bmm@el{bmm end}{#1}{#2}{Objective}{#3}}
-\NewDocumentCommand\BMMMission{O{} m m}{\bmm@el{bmm means}{#1}{#2}{Mission}{#3}}
-\NewDocumentCommand\BMMStrategy{O{} m m}{\bmm@el{bmm means}{#1}{#2}{Strategy}{#3}}
-\NewDocumentCommand\BMMTactic{O{} m m}{\bmm@el{bmm means}{#1}{#2}{Tactic}{#3}}
-\NewDocumentCommand\BMMPolicy{O{} m m}{\bmm@el{bmm directive}{#1}{#2}{Business policy}{#3}}
-\NewDocumentCommand\BMMRule{O{} m m}{\bmm@el{bmm directive}{#1}{#2}{Business rule}{#3}}
-\NewDocumentCommand\BMMInfluencer{O{} m m}{\bmm@el{bmm influencer}{#1}{#2}{Influencer}{#3}}
-\NewDocumentCommand\BMMAssessment{O{} m m}{\bmm@el{bmm assessment}{#1}{#2}{Assessment}{#3}}
-\NewDocumentCommand\BMMGroup{O{} m m m}{\modeltexMake{bmm grouping}{#1,label={[font=\small\bfseries]above:{#4}},fit=#3}{#2}{}}
-%    \end{modeltexmanualcode}
-% Relationships. The label is written with the arrow-text keys, near the middle of the line.
-%    \begin{modeltexmanualcode}
-\newcommand\mtbmmlink[5][]{\begingroup\modeltexLabelReset\modeltexLink[style={#2},#1]{#3}{#4}{#5}\endgroup}
-\NewDocumentCommand\BMMRelation{O{} m m m}{\mtbmmlink[#1]{bmm relationship}{#2}{#3}{\scriptsize #4}}
+\ModelTeXDefineShapeCommand\bmm@end{bmm/end}{bmm end}
+\ModelTeXDefineShapeCommand\bmm@means{bmm/means}{bmm means}
+\ModelTeXDefineShapeCommand\bmm@dir{bmm/directive}{bmm directive}
+\ModelTeXDefineShapeCommand\bmm@infl{bmm/influencer}{bmm influencer}
+\ModelTeXDefineShapeCommand\bmm@ass{bmm/assessment}{bmm assessment}
+\newcommand\bmm@el[5]{#1[#2]{#3}{{\scriptsize\itshape\bmm@lq #4\bmm@rq}\\{\bfseries #5}}}
+\NewDocumentCommand\BMMVision{O{} m +m}{\bmm@el\bmm@end{#1}{#2}{Vision}{#3}}
+\NewDocumentCommand\BMMGoal{O{} m +m}{\bmm@el\bmm@end{#1}{#2}{Goal}{#3}}
+\NewDocumentCommand\BMMObjective{O{} m +m}{\bmm@el\bmm@end{#1}{#2}{Objective}{#3}}
+\NewDocumentCommand\BMMMission{O{} m +m}{\bmm@el\bmm@means{#1}{#2}{Mission}{#3}}
+\NewDocumentCommand\BMMStrategy{O{} m +m}{\bmm@el\bmm@means{#1}{#2}{Strategy}{#3}}
+\NewDocumentCommand\BMMTactic{O{} m +m}{\bmm@el\bmm@means{#1}{#2}{Tactic}{#3}}
+\NewDocumentCommand\BMMPolicy{O{} m +m}{\bmm@el\bmm@dir{#1}{#2}{Business policy}{#3}}
+\NewDocumentCommand\BMMRule{O{} m +m}{\bmm@el\bmm@dir{#1}{#2}{Business rule}{#3}}
+\NewDocumentCommand\BMMInfluencer{O{} m +m}{\bmm@el\bmm@infl{#1}{#2}{Influencer}{#3}}
+\NewDocumentCommand\BMMAssessment{O{} m +m}{\bmm@el\bmm@ass{#1}{#2}{Assessment}{#3}}
+\NewDocumentCommand\BMMGroup{O{} m m +m}{%
+  \ModelTeXIfCollectingTF
+    {\ModelTeXViewAnnotation{\BMMGroup[#1]{#2}{#3}{#4}}}
+    {\begin{scope}[on background layer]\modeltexMake{bmm grouping}{#1,label={[font=\small\bfseries]above:{#4}},fit=#3}{#2}{}\end{scope}}}
+\ModelTeXDefineConnectorCommand\bmm@rel{bmm/relation}{bmm relationship}
+\NewDocumentCommand\BMMRelation{O{} m m +m}{\bmm@rel[#1]{#2}{#3}{\scriptsize #4}}
 \NewDocumentCommand\BMMMakesOperative{O{} m m}{\BMMRelation[#1]{#2}{#3}{makes operative}}
 \NewDocumentCommand\BMMAmplifies{O{} m m}{\BMMRelation[#1]{#2}{#3}{amplifies}}
 \NewDocumentCommand\BMMQuantifies{O{} m m}{\BMMRelation[#1]{#2}{#3}{quantifies}}
@@ -182,10 +340,6 @@
 \NewDocumentCommand\BMMDerives{O{} m m}{\BMMRelation[#1]{#2}{#3}{is derived from}}
 \NewDocumentCommand\BMMImpacts{O{} m m}{\BMMRelation[#1]{#2}{#3}{has impact in}}
 \NewDocumentCommand\BMMJudges{O{} m m}{\BMMRelation[#1]{#2}{#3}{identifies impact on}}
-%    \end{modeltexmanualcode}
-%
-% \subsection{SWOT}
-%    \begin{modeltexmanualcode}
 \NewDocumentCommand\BMMSwot{m m m m}{%
   \begin{tabular}{|p{4.4cm}|p{4.4cm}|}\hline
     \rowcolor{mtbmmend}\textbf{Strengths} & \textbf{Weaknesses}\\\hline #1 & #2\\\hline
