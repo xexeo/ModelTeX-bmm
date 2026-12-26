@@ -12,9 +12,9 @@
 %% GENERATED FILE: do not edit; change modeltex-bmm.dtx instead.
 %% 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-bmm}[2026/12/20 v0.3.0 Business Motivation Model over OMG DD 1.1]
+\ProvidesPackage{modeltex-bmm}[2026/12/25 v0.3.1 Business Motivation Model over OMG DD 1.1 and modeltex-table-basic]
 \RequirePackage{modeltex-base}[2026/12/20]
-\RequirePackage{array,colortbl}
+\RequirePackage{modeltex-table-basic}[2026/12/25]
 \usetikzlibrary{shapes.geometric,shapes.misc}
 \definecolor{mtbmmend}{HTML}{D6E9F8}
 \definecolor{mtbmmmeans}{HTML}{FCE4CC}
@@ -69,11 +69,16 @@
 \NewDocumentCommand\BMMDerives{O{} m m}{\BMMRelation[#1]{#2}{#3}{is derived from}}
 \NewDocumentCommand\BMMImpacts{O{} m m}{\BMMRelation[#1]{#2}{#3}{has impact in}}
 \NewDocumentCommand\BMMJudges{O{} m m}{\BMMRelation[#1]{#2}{#3}{identifies impact on}}
-\NewDocumentCommand\BMMSwot{m m m m}{%
-  \begin{tabular}{|p{4.4cm}|p{4.4cm}|}\hline
-    \rowcolor{mtbmmend}\textbf{Strengths} & \textbf{Weaknesses}\\\hline #1 & #2\\\hline
-    \rowcolor{mtbmmassess}\textbf{Opportunities} & \textbf{Threats}\\\hline #3 & #4\\\hline
-  \end{tabular}}
+\TableBasicDeclareStyle{bmm/swot-head}{fill=mtbmmend,text=black,edge=black,bold=true}
+\TableBasicDeclareStyle{bmm/swot-section}{fill=mtbmmassess,text=black,edge=black,bold=true}
+\NewDocumentCommand\BMMSwot{O{} +m +m +m +m}{%
+  \begin{tablebasic}[rules=grid,align=j,valign=t,col width=4.4cm,
+      head style=bmm/swot-head,section style=bmm/swot-section,#1]
+    \TableColumns{Strengths,Weaknesses}
+    \TableRow{{\bgroup\let\\\newline #2\egroup},{\bgroup\let\\\newline #3\egroup}}
+    \TableSectionRow{Opportunities,Threats}
+    \TableRow{{\bgroup\let\\\newline #4\egroup},{\bgroup\let\\\newline #5\egroup}}
+  \end{tablebasic}}
 \endinput
 %%
 %% End of file `modeltex-bmm.sty'.
